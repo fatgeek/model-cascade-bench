@@ -52,7 +52,7 @@ def package(output, marked):
         page = 'index.html' if name=='README.md' else name.replace('.md','.html')
         share = ''
         if page == 'index.html':
-            url = 'https://github.com/fatgeek/model-cascade-bench/blob/main/release-rc4/README.md'
+            url = 'https://fatgeek.github.io/model-cascade-bench/'
             content = content.replace('</h1>', '</h1><img src="cascade.png" alt="A ribbon of light divides and rejoins across a mountain valley at dusk">', 1)
             summary = ('I replayed 30 two-model routes on 800 four-choice questions. '
                        'Jev and Haiku scored 783/800 at an estimated 41.9% lower cost than GPT-OSS, which scored 780/800.')
@@ -62,7 +62,7 @@ def package(output, marked):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{title} | Model Cascade Bench">
 <meta property="og:description" content="{summary}">
-<meta property="og:image" content="https://raw.githubusercontent.com/fatgeek/model-cascade-bench/main/assets/cascade.png">
+<meta property="og:image" content="https://fatgeek.github.io/model-cascade-bench/cascade.png">
 <meta property="og:image:alt" content="A ribbon of light divides and rejoins across a mountain valley at dusk">
 <meta name="twitter:card" content="summary_large_image">'''
         (dist/page).write_text(f'''<!doctype html>

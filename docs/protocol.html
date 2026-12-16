@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cascading decisions across six model configurations | Model Cascade Bench RC4</title>
+
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<header><nav aria-label="Report navigation">
+<a class="brand" href="./">Model Cascade Bench · RC4</a>
+<a href="methods.html">Methods</a>
+<a href="protocol.html">Protocol</a>
+<a href="confirmation.html">Confirmation plan</a>
+<a href="https://github.com/fatgeek/model-cascade-bench">GitHub</a>
+</nav></header>
+<main><h1>Cascading decisions across six model configurations</h1>
+<p>This protocol freezes the comparisons before acquiring the missing model answers. The study asks when a two-model route can reduce inference cost while preserving the accuracy of a strong standalone configuration, and how much extra time the route can require.</p>
+<h2 id="dataset-and-model-configurations">Dataset and model configurations</h2>
+<p>Use the 1,000 corrected v0.2.1 questions, with all ten categories represented. The 200 calibration and 800 test rows are split by named question family. Three ambiguous lookups in the first draft were repaired before this matrix. Numeric distractor bias and common structural patterns across families were identified in the exploratory run. The matrix uses the frozen questions for comparability. A separate fresh audit will test selected policies on new cases with independently checked keys.</p>
+<p>Compare Jev 1.14.0 and five OpenRouter model-plus-endpoint configurations: GPT-OSS 120B on BaseTen FP4 US, Gemini Flash Lite on Google AI Studio, Mistral Small on Mistral, Qwen4 on Darkbloom, and Claude Haiku on Anthropic. Copy matching existing Jev results and usable BaseTen responses for identical questions. Journal the remaining calls. The OpenRouter prompt asks for one letter plus confidence in JSON. Jev supplies native confidence. Fixed request settings and endpoint pins are recorded per configuration. Only an explicit capacity rejection (HTTP 429) is eligible for a bounded retry, with the provider&#39;s wait interval honored.</p>
+<h2 id="policy-choices-locked-before-the-matrix">Policy choices locked before the matrix</h2>
+<ul>
+<li>Calculate standalone accuracy on all fixed IDs. Invalid or exhausted requests count as wrong. Report output validity, terminal capacity failures, attempts, and observed cost coverage.</li>
+<li>Replay all 30 ordered pairs. A route keeps a valid primary answer when its score meets the cutoff. If the backup returns an invalid answer, keep the primary answer. Benchmarks distinguish native and self-reported confidence, and count both calls when a backup is requested.</li>
+<li>For each pair, select a cutoff on calibration only from invalid-only, 0.50, 0.70, 0.80, 0.90, and 0.95. Choose the least-cost route within one percentage point of the strongest standalone configuration on calibration. Break ties by lower replay p95, then higher accuracy. If none qualifies for a pair, report the most accurate cutoff with the same tie-breaks.</li>
+<li>Freeze the cheapest qualifying route and the most accurate qualifying route as finalists before evaluating test results. Compare with all standalone baselines on matched IDs. Include a calibration-cost-matched random routing control for the cheapest finalist, and a two-model eager backup replay as a diagnostic.</li>
+<li>Report accuracy, extra-call share, fixes and wrong replacements, billed or estimated cost, and p95. Replay timing sums the observed per-model client durations and excludes live orchestration. Requests run in paced provider lanes. Reused request times come from the original sessions. Treat timing differences as descriptive.</li>
+<li>Compute paired uncertainty for finalist accuracy differences with a bootstrap over named test families within category. Treat family overlap in reasoning structures and multiple comparisons as limitations. Confirm survivors on a fresh audit, keeping the selected cutoffs fixed.</li>
+</ul>
+<p>The release materials will use aggregate results and sanitized reproducibility artifacts. Provider response bodies, historical account information, and unreleased answer keys stay local.</p>
+
+
+<section class="archive"><h2>Download the results</h2>
+<p><a href="model-cascade-bench-six-model-rc4.tar.gz">Six-model RC4 archive</a> · <a href="SHA256SUMS">SHA-256 checksum</a></p>
+</section></main></body></html>

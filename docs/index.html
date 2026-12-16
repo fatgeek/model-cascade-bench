@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does a two-model cascade pay off? | Model Cascade Bench RC4</title>
+<link rel="canonical" href="https://fatgeek.github.io/model-cascade-bench/">
+<meta name="description" content="I replayed 30 two-model routes on 800 four-choice questions. Jev and Haiku scored 783/800 at an estimated 41.9% lower cost than GPT-OSS, which scored 780/800.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fatgeek.github.io/model-cascade-bench/">
+<meta property="og:title" content="When does a two-model cascade pay off? | Model Cascade Bench">
+<meta property="og:description" content="I replayed 30 two-model routes on 800 four-choice questions. Jev and Haiku scored 783/800 at an estimated 41.9% lower cost than GPT-OSS, which scored 780/800.">
+<meta property="og:image" content="https://fatgeek.github.io/model-cascade-bench/cascade.png">
+<meta property="og:image:alt" content="A ribbon of light divides and rejoins across a mountain valley at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<header><nav aria-label="Report navigation">
+<a class="brand" href="./">Model Cascade Bench · RC4</a>
+<a href="methods.html">Methods</a>
+<a href="protocol.html">Protocol</a>
+<a href="confirmation.html">Confirmation plan</a>
+<a href="https://github.com/fatgeek/model-cascade-bench">GitHub</a>
+</nav></header>
+<main><h1>When does a two-model cascade pay off?</h1><img src="cascade.png" alt="A ribbon of light divides and rejoins across a mountain valley at dusk">
+<p>Model Cascade Bench · Six configurations · Release candidate 4</p>
+<p>I started this experiment while exploring how an agentic operating system might route work between AI models. If a cheaper model can handle most decisions, how can I tell when a second opinion is worth the cost?</p>
+<p>In a <strong>model cascade</strong>, a rule decides when to keep the first model’s answer and when to ask a second model the same question. One rule uses the first model’s confidence score. Another calls the backup only if the software can’t extract a valid choice from the first reply.</p>
+<p>I tested 30 pairings of six models by replaying recorded answers to four-choice questions across ten categories. The questions followed repeated templates. I’d still need to test these rules on the decisions an agent makes, such as which tool to call next.</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>I used 200 questions to choose a rule. <strong>The cheapest one to reach my 97.5% accuracy target asked Jev first and called Claude Haiku when Jev’s confidence fell below 0.70.</strong> I compared it with GPT-OSS 120B, the best individual model on those questions.</p>
+<ul>
+<li><strong>Cost fell by an estimated 41.9%.</strong> The rule sent 174 of the 800 test questions to Haiku. Jev and Haiku cost 3.04 cents for the whole set, compared with 5.23 cents for GPT-OSS alone.</li>
+<li><strong>Accuracy was too close to call.</strong> Jev and Haiku got 783 right and GPT-OSS got 780. On 128 new questions, both got 127 right. Lower GPT-OSS prices narrowed the estimated savings to 23.0%.</li>
+<li><strong>The format check mattered.</strong> All 65 Haiku replies rejected by my strict JSON check contained the right choice. In a separate analysis, allowing extra text around one JSON answer raised Haiku’s score from 733 to 798 out of 800.</li>
+</ul>
+<p>Before paying for a backup, check whether your application can use the answers it currently rejects. Then test the backup on your own questions and count how often it replaces a correct answer with a wrong one.</p>
+<h2>Held-out results</h2>
+<p>I used 200 calibration questions to pick two finalists from 30 ordered model pairs. I then scored both on 800 held-out questions with four choices each. Costs cover all 800 questions. In the replay, 95% of decisions finished within the time in the p95 column. These times exclude retry waits.</p>
+<table>
+<thead>
+<tr>
+<th>Configuration or route</th>
+<th align="right">Correct / 800</th>
+<th align="right">Valid</th>
+<th align="right">Backup calls</th>
+<th align="right">Cost</th>
+<th align="right">Replay p95</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jev 1.14.0</td>
+<td align="right">693</td>
+<td align="right">800</td>
+<td align="right">0</td>
+<td align="right">$0.01424</td>
+<td align="right">0.16 s</td>
+</tr>
+<tr>
+<td>GPT-OSS 120B, BaseTen</td>
+<td align="right">780</td>
+<td align="right">798</td>
+<td align="right">0</td>
+<td align="right">$0.05228</td>
+<td align="right">1.76 s</td>
+</tr>
+<tr>
+<td>Gemini 3.1 Flash Lite, Google AI Studio</td>
+<td align="right">676</td>
+<td align="right">800</td>
+<td align="right">0</td>
+<td align="right">$0.04901</td>
+<td align="right">0.88 s</td>
+</tr>
+<tr>
+<td>Mistral Small 2603, Mistral</td>
+<td align="right">577</td>
+<td align="right">800</td>
+<td align="right">0</td>
+<td align="right">$0.02775</td>
+<td align="right">1.21 s</td>
+</tr>
+<tr>
+<td>Qwen4 35B, Darkbloom</td>
+<td align="right">596</td>
+<td align="right">774</td>
+<td align="right">0</td>
+<td align="right">$0.00632</td>
+<td align="right">2.86 s</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5, Anthropic</td>
+<td align="right">733</td>
+<td align="right">735</td>
+<td align="right">0</td>
+<td align="right">$0.05166</td>
+<td align="right">1.73 s</td>
+</tr>
+<tr>
+<td>Jev → Haiku below 0.70</td>
+<td align="right">783</td>
+<td align="right">800</td>
+<td align="right">174</td>
+<td align="right">$0.03036</td>
+<td align="right">1.34 s</td>
+</tr>
+<tr>
+<td>Haiku → Jev on invalid reply</td>
+<td align="right">794</td>
+<td align="right">800</td>
+<td align="right">65</td>
+<td align="right">$0.05272</td>
+<td align="right">1.73 s</td>
+</tr>
+</tbody></table>
+<p><img src="tradeoffs.png" alt="Inference cost and accuracy for six models and thirty ordered pairs"></p>
+<p>At 0.70, Haiku fixed 90 of Jev’s mistakes and never replaced a correct choice with a wrong one. The accuracy gap was +0.375 percentage points in favor of Jev and Haiku over GPT-OSS. When I resampled whole question families, the paired 95% interval ran from −0.875 to +1.50 points. Repeating the calibration with the correction produced the same two finalists.</p>
+<p>To see whether Jev’s confidence helped me pick the right questions, I set a random trigger to match the expected cost of backup calls on the calibration set. On the test set it sent 179 questions to Haiku, five more than the confidence rule, but fixed only 23 mistakes. It scored 716/800 for $0.02608.</p>
+<p>I also replayed both models starting at the same time on every question. Applying the same confidence rule yielded 783/800 at a cost of $0.06591, with a replay p95 of 1.23 s.</p>
+<p>Of the 30 pairs, nine never used the backup. Fifteen called it only for invalid replies. The other six used a confidence cutoff. <a href="ordered-pairs.csv">Ordered pairs</a> · <a href="standalone.csv">Individual models</a> · <a href="calibration.csv">Calibration grid</a></p>
+<h2 id="testing-the-cutoff-on-new-questions">Testing the cutoff on new questions</h2>
+<p>Before collecting new replies, I chose two cutoffs to test on 128 questions across eight categories. Jev alone missed 19. Haiku fixed 18 at either cutoff. The remaining miss was an instruction-following question where Jev reported 0.84 confidence, high enough to skip Haiku both times. GPT-OSS missed a different question about code.</p>
+<table>
+<thead>
+<tr>
+<th>Configuration or route</th>
+<th align="right">Correct / 128</th>
+<th align="right">Backup calls</th>
+<th align="right">Cost</th>
+<th align="right">Replay p95</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jev</td>
+<td align="right">109</td>
+<td align="right">0</td>
+<td align="right">$0.00224</td>
+<td align="right">0.09 s</td>
+</tr>
+<tr>
+<td>GPT-OSS</td>
+<td align="right">127</td>
+<td align="right">0</td>
+<td align="right">$0.00724</td>
+<td align="right">1.56 s</td>
+</tr>
+<tr>
+<td>Claude Haiku</td>
+<td align="right">127</td>
+<td align="right">0</td>
+<td align="right">$0.01017</td>
+<td align="right">4.43 s</td>
+</tr>
+<tr>
+<td>Jev → Haiku below 0.70</td>
+<td align="right">127</td>
+<td align="right">37</td>
+<td align="right">$0.00558</td>
+<td align="right">1.56 s</td>
+</tr>
+<tr>
+<td>Jev → Haiku below 0.80</td>
+<td align="right">127</td>
+<td align="right">50</td>
+<td align="right">$0.00684</td>
+<td align="right">1.81 s</td>
+</tr>
+<tr>
+<td>Haiku → Jev on invalid reply</td>
+<td align="right">128</td>
+<td align="right">1</td>
+<td align="right">$0.01019</td>
+<td align="right">4.43 s</td>
+</tr>
+</tbody></table>
+<p>On the original held-out set, the 0.80 cutoff scored 789 under strict scoring, compared with 783 at 0.70. On the new questions, raising the cutoff cost 22.6% more and didn’t improve the score. I’d keep 0.70 for this workload.</p>
+<p>GPT-OSS token rates fell 23% between runs. At the original rates, the 0.70 route would have saved 40.7% on these same 128 responses. The 23.0% figure uses the actual GPT-OSS charges. <a href="methods.html#timing-and-price">Cost calculation</a></p>
+<p>The median replay time was 70 ms for the 0.70 route and 776 ms for GPT-OSS. At the 95th percentile, both took 1.56 seconds. These timings come from recorded calls on synthetic questions. They can’t predict how a live service will perform under load.</p>
+<h2 id="why-i-kept-the-two-audits-separate">Why I kept the two audits separate</h2>
+<p>On the earlier 128 questions, the cheaper route got 123 right and GPT-OSS got all 128. I later found that the pattern across the answer choices alone gave away all 16 logic answers. The five misses were in other categories.</p>
+<p>I replaced the logic questions for the new test. Given only the choices, Jev scored 36/128 overall and 4/16 in logic. <a href="confirmation.csv">Results by category</a> · <a href="confirmation.html">Confirmation plan</a></p>
+<h2 id="the-parser-rejected-65-correct-haiku-answers">The parser rejected 65 correct Haiku answers</h2>
+<p>I asked each chat model to return a JSON object with no other text. On the held-out set, Haiku scored 733 under that rule. Accepting a single JSON answer inside surrounding text brought Haiku to 798/800 without a single backup call to Jev. Qwen gained 25 correct answers. On the new set, the same change recovered Haiku’s one invalid reply, bringing it to 128/128 on its own.</p>
+<p>With the more flexible parser, Jev and Haiku scored 784/800 at 0.70 and 790/800 at 0.80. Repeating calibration with that parser favored 0.80. I tried this after seeing the initial results, so I treated it as exploratory. For the new comparison I used the same strict parser at both cutoffs. <a href="format-sensitivity.csv">Parser comparisons</a></p>
+<p>In the original audit I also asked the provider to enforce Haiku’s JSON schema. Haiku scored 128/128 with the prompt alone and with the schema. Enforcing it raised the cost from $0.01019 to $0.01228. I didn’t repeat that test on the new questions.</p>
+<p>If you’re trying to cut costs on similar four-choice tasks, start by testing 0.70. If mistakes are expensive, check which replies your parser rejects and compare the route with a strong standalone model on your own questions.</p>
+<h2 id="what-changed-in-rc4">What changed in RC4</h2>
+<p>Two GPT-OSS replies hit the token limit before returning a valid answer. I paid for both calls but scored their replacements in the first report. RC4 counts the original replies as wrong, the same rule I used for the other models.</p>
+<p>That correction took GPT-OSS from 782 to 780 correct and raised its cost from $0.05037 to $0.05228. Jev and Haiku still scored 783, so the estimated savings rose from 39.7% to 41.9%.</p>
+<p>I kept the original results for comparison. I also recalculated all timings using each call’s final attempt and ran a new test after finding a shortcut in the earlier logic questions. <a href="methods.html">Methods</a></p>
+<p><a href="methods.html">Methods and credits</a> · <a href="protocol.html">Original protocol</a> · <a href="metrics.json">Aggregate metrics</a> · <a href="verify.py">Offline verification</a></p>
+
+
+<section class="archive"><h2>Download the results</h2>
+<p><a href="model-cascade-bench-six-model-rc4.tar.gz">Six-model RC4 archive</a> · <a href="SHA256SUMS">SHA-256 checksum</a></p>
+</section></main></body></html>

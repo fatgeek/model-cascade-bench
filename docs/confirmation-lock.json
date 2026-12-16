@@ -1,0 +1,31 @@
+{
+  "dataset_sha256": "80b507492cd3fa5c84892e1af4c092c040000a49395cd445aa71db85990a35ff",
+  "protocol_sha256": "9a53a35640a9f6ce6550f8a47da14125e13c0938786a514f6630ab55dbc7a592",
+  "generator_sha256": "75056f4cc42d8a280df7399cdd46e9921c80e80850d406ff65b6a8b896ceee6a",
+  "seed": 20261216,
+  "rows": 128,
+  "calibration_baseline": "or-gptoss",
+  "candidates": {
+    "cheapest": {
+      "policy": {
+        "primary": "jev",
+        "backup": "or-haiku",
+        "cutoff": 0.7
+      }
+    },
+    "alternative": {
+      "policy": {
+        "primary": "jev",
+        "backup": "or-haiku",
+        "cutoff": 0.8
+      }
+    },
+    "highest_accuracy": {
+      "policy": {
+        "primary": "or-haiku",
+        "backup": "jev",
+        "cutoff": null
+      }
+    }
+  }
+}
