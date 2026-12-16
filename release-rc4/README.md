@@ -2,15 +2,21 @@
 
 Model Cascade Bench · Six configurations · Release candidate 4
 
-We replayed recorded answers to see what would happen if we asked Jev first and called Claude Haiku only when Jev’s confidence fell below 0.70. On 800 held-out questions, we estimate that this would cost 41.9% less than using GPT-OSS alone. Jev and Haiku got three more answers right, a gap too small to establish an accuracy advantage. On 128 new questions the two approaches tied, with estimated savings of 23.0%. The same rule could still hurt accuracy on other tasks.
+Imagine sorting support tickets into four queues. A less expensive AI model can handle the obvious cases. Is it worth paying a second model to decide where the harder ones go?
 
-## What changed in RC4
+In a **model cascade**, a rule decides when to keep the first model’s answer and when to ask a second model the same question. One rule uses the first model’s confidence score. Another calls the backup only if the software can’t extract a valid choice from the first reply.
 
-Two GPT-OSS replies hit the token limit before returning a valid answer. We paid for both calls but scored their replacements in the first report. RC4 counts the original replies as wrong, the same rule we used for the other models.
+We tested 30 pairings of six models by replaying recorded answers to four-choice questions across ten categories. The questions followed repeated templates. A team sorting real tickets would need to test the rules on its own data.
 
-That correction took GPT-OSS from 782 to 780 correct and raised its cost from $0.05037 to $0.05228. Jev and Haiku still scored 783, so the estimated savings rose from 39.7% to 41.9%.
+## Executive summary
 
-We kept the original results for comparison. We also recalculated all timings using each call’s final attempt and ran a new test after finding a shortcut in the earlier logic questions. [Methods](methods.md)
+We used 200 questions to choose a rule. **The cheapest one to reach our 97.5% accuracy target asked Jev first and called Claude Haiku when Jev’s confidence fell below 0.70.** We compared it with GPT-OSS 120B, the best individual model on those questions.
+
+- **Cost fell by an estimated 41.9%.** The rule sent 174 of the 800 test questions to Haiku. Jev and Haiku cost 3.04 cents for the whole set, compared with 5.23 cents for GPT-OSS alone.
+- **Accuracy was too close to call.** Jev and Haiku got 783 right and GPT-OSS got 780. On 128 new questions, both got 127 right. Lower GPT-OSS prices narrowed the estimated savings to 23.0%.
+- **The format check mattered.** All 65 Haiku replies rejected by our strict JSON check contained the right choice. In a separate analysis, allowing extra text around one JSON answer raised Haiku’s score from 733 to 798 out of 800.
+
+Before paying for a backup, check whether your application can use the answers it currently rejects. Then test the backup on your own questions and count how often it replaces a correct answer with a wrong one.
 
 ## Held-out results
 
@@ -71,5 +77,13 @@ With the more flexible parser, Jev and Haiku scored 784/800 at 0.70 and 790/800 
 In the original audit we also asked the provider to enforce Haiku’s JSON schema. Haiku scored 128/128 with the prompt alone and with the schema. Enforcing it raised the cost from $0.01019 to $0.01228. We didn’t repeat that test on the new questions.
 
 If you’re trying to cut costs on similar four-choice tasks, start by testing 0.70. If mistakes are expensive, check which replies your parser rejects and compare the route with a strong standalone model on your own questions.
+
+## What changed in RC4
+
+Two GPT-OSS replies hit the token limit before returning a valid answer. We paid for both calls but scored their replacements in the first report. RC4 counts the original replies as wrong, the same rule we used for the other models.
+
+That correction took GPT-OSS from 782 to 780 correct and raised its cost from $0.05037 to $0.05228. Jev and Haiku still scored 783, so the estimated savings rose from 39.7% to 41.9%.
+
+We kept the original results for comparison. We also recalculated all timings using each call’s final attempt and ran a new test after finding a shortcut in the earlier logic questions. [Methods](methods.md)
 
 [Methods and credits](methods.md) · [Original protocol](protocol.md) · [Aggregate metrics](metrics.json) · [Offline verification](verify.py)
