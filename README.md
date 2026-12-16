@@ -10,7 +10,7 @@ That left me wondering how much the choice of backup mattered. A second model ca
 
 For Model Cascade Bench, I replayed answers to four-choice questions from six models in 30 pairings. I wanted to see how often each backup helped, how often it hurt and what those extra calls cost. Whether the same rules work for an agent choosing tools is still an open question.
 
-[Read the public report](https://fatgeekhome.net/model-cascade-bench/) · [Download the RC4 results](https://fatgeekhome.net/model-cascade-bench/model-cascade-bench-six-model-rc4.tar.gz) · [Compare all 30 routes](release-rc4/ordered-pairs.csv)
+[Read the full report](release-rc4/README.md) · [Download RC4](https://raw.githubusercontent.com/fatgeek/model-cascade-bench/main/downloads/model-cascade-bench-six-model-rc4.tar.gz) · [SHA-256](downloads/SHA256SUMS) · [Compare all 30 routes](release-rc4/ordered-pairs.csv)
 
 ## Executive summary
 

@@ -24,9 +24,14 @@ def package(output, marked):
                 path.read_text(), re.I)):
             raise ValueError(f'Review {name} before packaging')
     output.mkdir()
+    # GitHub navigation points outside the archive. Preserve the original RC4 bytes.
+    readme = (source/'README.md').read_text()
+    offline = re.sub(r'<!-- github-only -->.*?<!-- /github-only -->\n\n', '', readme, flags=re.S)
+    (output/'README.md').write_text(offline)
     archive = output/'model-cascade-bench-six-model-rc4.tar.gz'
     subprocess.run(['tar','--sort=name','--mtime=@0','--mode=0644','--owner=0','--group=0',
-                    '--numeric-owner','-czf',str(archive.resolve()),'-C',str(source),*sorted(allowed)],check=True)
+                    '--numeric-owner','-czf',str(archive.resolve()),
+                    '-C',str(output.resolve()),'README.md','-C',str(source.resolve()),*sorted(allowed - {'README.md'})],check=True)
     checksums = output/'SHA256SUMS'
     checksums.write_text(f'{hashlib.sha256(archive.read_bytes()).hexdigest()}  {archive.name}\n')
     dist = output/'dist'
@@ -34,11 +39,12 @@ def package(output, marked):
     for path in (archive,checksums):
         shutil.copyfile(path,dist/path.name)
     shutil.copyfile(root/'release_report.css',dist/'report.css')
+    shutil.copyfile(root/'assets/cascade.png',dist/'cascade.png')
     for name in sorted(allowed):
         if not name.endswith('.md'):
             shutil.copyfile(source/name,dist/name)
             continue
-        content = subprocess.check_output([marked,str(source/name)],text=True)
+        content = subprocess.check_output([marked,str(output/name if name == 'README.md' else source/name)],text=True)
         content = re.sub(r'href="(methods|protocol|confirmation)\.md(?=["#])',r'href="\1.html',content)
         content = re.sub(r'<h2>([A-Za-z0-9 ]+)</h2>',
                          lambda m: f'<h2 id="{m[1].lower().replace(" ", "-")}">{m[1]}</h2>',content)
@@ -46,7 +52,8 @@ def package(output, marked):
         page = 'index.html' if name=='README.md' else name.replace('.md','.html')
         share = ''
         if page == 'index.html':
-            url = 'https://fatgeekhome.net/model-cascade-bench/'
+            url = 'https://github.com/fatgeek/model-cascade-bench/blob/main/release-rc4/README.md'
+            content = content.replace('</h1>', '</h1><img src="cascade.png" alt="A ribbon of light divides and rejoins across a mountain valley at dusk">', 1)
             summary = ('I replayed 30 two-model routes on 800 four-choice questions. '
                        'Jev and Haiku scored 783/800 at an estimated 41.9% lower cost than GPT-OSS, which scored 780/800.')
             share = f'''<link rel="canonical" href="{url}">
@@ -55,8 +62,8 @@ def package(output, marked):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{title} | Model Cascade Bench">
 <meta property="og:description" content="{summary}">
-<meta property="og:image" content="{url}tradeoffs.png">
-<meta property="og:image:alt" content="Accuracy and cost for six models and 30 routes on 800 held-out questions">
+<meta property="og:image" content="https://raw.githubusercontent.com/fatgeek/model-cascade-bench/main/assets/cascade.png">
+<meta property="og:image:alt" content="A ribbon of light divides and rejoins across a mountain valley at dusk">
 <meta name="twitter:card" content="summary_large_image">'''
         (dist/page).write_text(f'''<!doctype html>
 <html lang="en">

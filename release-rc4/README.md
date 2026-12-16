@@ -1,5 +1,11 @@
 # When does a two-model cascade pay off?
 
+<!-- github-only -->
+![A ribbon of light divides and rejoins across a mountain valley at dusk](../assets/cascade.png)
+
+[Download RC4](https://raw.githubusercontent.com/fatgeek/model-cascade-bench/main/downloads/model-cascade-bench-six-model-rc4.tar.gz) · [SHA-256](../downloads/SHA256SUMS) · [Methods](methods.md) · [Protocol](protocol.md) · [Confirmation plan](confirmation.md)
+<!-- /github-only -->
+
 Model Cascade Bench · Six configurations · Release candidate 4
 
 I started this experiment while exploring how an agentic operating system might route work between AI models. If a cheaper model can handle most decisions, how can I tell when a second opinion is worth the cost?
