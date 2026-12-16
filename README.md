@@ -2,11 +2,13 @@
 
 ![A ribbon of light divides and rejoins across a mountain valley at dusk](assets/cascade.png)
 
-Can you cut the cost of using AI by asking a less expensive model first and paying for a second answer only when the first model is unsure?
+I’ve been thinking about building an agentic operating system. One question I keep coming back to is how to route work between AI models. If an agent has to choose a tool at every step, how often is it worth paying for a second opinion?
 
-That’s one way to build a **model cascade**. For example, a support team could use a small model to sort incoming tickets and pass the ambiguous ones to a second model. The risk is that the first model can be confidently wrong, and the second can overturn a correct answer.
+In [Jev Fallback Bench](https://github.com/fatgeek/jev-fallback-bench), I tried a simple **model cascade** on trivia questions. Jev answered first. If it was unsure or took too long, I asked a second model.
 
-Model Cascade Bench tests that tradeoff. We replayed recorded answers from six models in 30 pairings on four-choice questions. We counted how often the backup helped, how often it hurt and what each approach would cost.
+That left me wondering how much the choice of backup mattered. A second model can catch a mistake, but it can also overturn a correct answer.
+
+For Model Cascade Bench, I replayed answers to four-choice questions from six models in 30 pairings. I wanted to see how often each backup helped, how often it hurt and what those extra calls cost. Whether the same rules work for an agent choosing tools is still an open question.
 
 [Read the public report](https://fatgeekhome.net/model-cascade-bench/) · [Download the RC4 results](https://fatgeekhome.net/model-cascade-bench/model-cascade-bench-six-model-rc4.tar.gz) · [Compare all 30 routes](release-rc4/ordered-pairs.csv)
 
@@ -21,25 +23,25 @@ Model Cascade Bench tests that tradeoff. We replayed recorded answers from six m
 
 On 128 new questions the two approaches tied. GPT-OSS got cheaper between runs, narrowing the estimated savings to **23.0%**. At the original rates, the same responses would have saved 40.7%. [Pricing and timing](release-rc4/methods.md#timing-and-price)
 
-**Before adding a backup, check which answers your software rejects.** All 65 Haiku replies that failed our strict format check contained the right choice. If your application can accept extra text around a JSON answer, a change to the parser may save a second call.
+**Before adding a backup, check which answers your software rejects.** All 65 Haiku replies that failed my strict format check contained the right choice. If your application can accept extra text around a JSON answer, a change to the parser may save a second call.
 
 ## When to call the second model
 
-We used 200 questions to choose a rule. GPT-OSS led the individual models under strict JSON scoring. The cheapest pairing that met our accuracy target asked Jev first and called Haiku when Jev’s confidence score fell below 0.70.
+I used 200 questions to choose a rule. GPT-OSS led the individual models under strict JSON scoring. The cheapest pairing that met my accuracy target asked Jev first and called Haiku when Jev’s confidence score fell below 0.70.
 
-On the 800 questions we set aside for testing, that rule called Haiku 174 times. Haiku fixed 90 mistakes and never turned a right answer into a wrong one. Compared with GPT-OSS, the paired 95% interval for the difference in accuracy ran from −0.875 to +1.50 percentage points.
+On the 800 questions I set aside for testing, that rule called Haiku 174 times. Haiku fixed 90 mistakes and never turned a right answer into a wrong one. Compared with GPT-OSS, the paired 95% interval for the difference in accuracy ran from −0.875 to +1.50 percentage points.
 
 [![On 800 questions, Jev and Haiku got 783 right for 3.04 cents. GPT-OSS got 780 right for 5.23 cents.](release-rc4/tradeoffs.png)](release-rc4/tradeoffs.png)
 
 Raising the cutoff to 0.80 sent 13 more confirmation questions to Haiku. Those extra calls raised the cost by 22.6% and left the score at 127/128.
 
-In a separate check, accepting a single JSON answer surrounded by text raised Haiku’s standalone score from 733 to 798 out of 800. We tried that scoring change after seeing the results.
+In a separate check, accepting a single JSON answer surrounded by text raised Haiku’s standalone score from 733 to 798 out of 800. I tried that scoring change after seeing the results.
 
-## How we compared the models
+## How I compared the models
 
-We collected answers from Jev, GPT-OSS, Gemini Flash Lite, Mistral Small, Qwen4 and Claude Haiku on 1,000 four-choice questions across ten categories. For each ordered pair, we tried six routing rules on 200 calibration questions. We then tested the selected rules on 800 questions from different template families. We used another 128 questions across eight categories to check the results.
+I collected answers from Jev, GPT-OSS, Gemini Flash Lite, Mistral Small, Qwen4 and Claude Haiku on 1,000 four-choice questions across ten categories. For each ordered pair, I tried six routing rules on 200 calibration questions. I then tested the selected rules on 800 questions from different template families. A final check covered 128 new questions across eight categories.
 
-We replayed recorded calls, so the times exclude waits between retries and the overhead of running a live router. We used OpenRouter’s reported charges and estimated Jev’s cost from its input tokens. The questions use a small set of repeated templates. We didn’t test open-ended generation or production traffic.
+I measured replay times from recorded calls, so they exclude waits between retries and the overhead of running a live router. I used OpenRouter’s reported charges and estimated Jev’s cost from its input tokens. The questions use a small set of repeated templates. I didn’t test open-ended generation or production traffic.
 
 | Question | Files |
 |---|---|
@@ -47,7 +49,7 @@ We replayed recorded calls, so the times exclude waits between retries and the o
 | When did a second model help? | [Standalone scores](release-rc4/standalone.csv) · [Ordered pairs](release-rc4/ordered-pairs.csv) · [Parser comparison](release-rc4/format-sensitivity.csv) |
 | How did the cutoff work on new questions? | [Confirmation plan](release-rc4/confirmation.md) · [Results by category](release-rc4/confirmation.csv) |
 | What changed in RC4? | [Report and corrections](release-rc4/README.md) · [Methods, limitations and credits](release-rc4/methods.md) |
-| How did we calculate the results? | [Replay code](release_replay.py) · [Release builder](release_rc4.py) · [Aggregate metrics](release-rc4/metrics.json) |
+| How did I calculate the results? | [Replay code](release_replay.py) · [Release builder](release_rc4.py) · [Aggregate metrics](release-rc4/metrics.json) |
 
 ## Verify the results offline
 

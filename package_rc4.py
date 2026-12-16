@@ -47,7 +47,7 @@ def package(output, marked):
         share = ''
         if page == 'index.html':
             url = 'https://fatgeekhome.net/model-cascade-bench/'
-            summary = ('We replayed 30 two-model routes on 800 four-choice questions. '
+            summary = ('I replayed 30 two-model routes on 800 four-choice questions. '
                        'Jev and Haiku scored 783/800 at an estimated 41.9% lower cost than GPT-OSS, which scored 780/800.')
             share = f'''<link rel="canonical" href="{url}">
 <meta name="description" content="{summary}">
