@@ -1,0 +1,62 @@
+{
+  "calibration_n": 200,
+  "accuracy_floor": 0.975,
+  "calibration_baseline": "or-gptoss",
+  "candidates": {
+    "cheapest": {
+      "policy": {
+        "primary": "jev",
+        "backup": "or-haiku",
+        "cutoff": 0.7
+      },
+      "calibration": {
+        "n": 200,
+        "correct": 197,
+        "accuracy": 0.985,
+        "valid": 200,
+        "backup_calls": 39,
+        "fixes": 23,
+        "regressions": 0,
+        "usd": 0.006368132,
+        "cost_usd_per_correct": 3.2325543147208124e-05,
+        "cost_states": {
+          "estimated": 200,
+          "reported": 39
+        },
+        "latency": {
+          "p50_ms": 109.48999098036438,
+          "p95_ms": 1211.6684319917113
+        }
+      },
+      "qualifies": true
+    },
+    "highest_accuracy": {
+      "policy": {
+        "primary": "or-haiku",
+        "backup": "jev",
+        "cutoff": null
+      },
+      "calibration": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0,
+        "valid": 200,
+        "backup_calls": 5,
+        "fixes": 5,
+        "regressions": 0,
+        "usd": 0.011040954,
+        "cost_usd_per_correct": 5.520477e-05,
+        "cost_states": {
+          "reported": 200,
+          "estimated": 5
+        },
+        "latency": {
+          "p50_ms": 826.9322414998896,
+          "p95_ms": 1202.9641619883478
+        }
+      },
+      "qualifies": true
+    }
+  },
+  "random_probability": 0.2550881706304679
+}

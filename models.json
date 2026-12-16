@@ -1,0 +1,133 @@
+[
+  {
+    "id": "jev",
+    "provider": "jev",
+    "model": "jev-1.14.0",
+    "input": 0.042,
+    "output": 0,
+    "source": "https://typesafe.ai/pricing",
+    "params": {}
+  },
+  {
+    "id": "or-gemini",
+    "provider": "openrouter",
+    "model": "google/gemini-3.1-flash-lite",
+    "input": 0.25,
+    "output": 1.5,
+    "source": "https://openrouter.ai/models/",
+    "params": {
+      "reasoning": {
+        "effort": "minimal"
+      }
+    }
+  },
+  {
+    "id": "or-gptoss",
+    "provider": "openrouter",
+    "model": "openai/gpt-oss-120b",
+    "input": 0.03,
+    "output": 0.15,
+    "source": "https://openrouter.ai/openai/gpt-oss-120b",
+    "params": {
+      "reasoning": {
+        "effort": "low"
+      }
+    }
+  },
+  {
+    "id": "or-mistral",
+    "provider": "openrouter",
+    "model": "mistralai/mistral-small-2603",
+    "input": 0.15,
+    "output": 0.6,
+    "source": "https://openrouter.ai/mistralai/mistral-small-2603",
+    "params": {}
+  },
+  {
+    "id": "or-haiku",
+    "provider": "openrouter",
+    "model": "anthropic/claude-haiku-5.5",
+    "input": 0.1,
+    "output": 0.5,
+    "source": "https://openrouter.ai/anthropic/claude-haiku-5.5",
+    "params": {}
+  },
+  {
+    "id": "or-qwen",
+    "provider": "openrouter",
+    "model": "qwen/qwen4-35b-a3b",
+    "input": 0.06,
+    "output": 0.36,
+    "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+    "params": {
+      "reasoning": {
+        "effort": "none"
+      }
+    }
+  },
+  {
+    "id": "lyber-qwen",
+    "provider": "lyber",
+    "model": "qwen4-35b-a3b-abliterated",
+    "input": 0.04,
+    "output": 0.15,
+    "source": "https://www.lyber.ai/docs/models/",
+    "params": {
+      "reasoning_effort": "none"
+    }
+  },
+  {
+    "id": "lyber-deepseek",
+    "provider": "lyber",
+    "model": "deepseek-v4.1-flash-1017-abliterated",
+    "input": 0.29,
+    "output": 0.99,
+    "source": "https://www.lyber.ai/docs/models/",
+    "params": {
+      "reasoning_effort": "none"
+    }
+  },
+  {
+    "id": "lyber-ling",
+    "provider": "lyber",
+    "model": "ling-3.2-flash-abliterated",
+    "input": 0.232,
+    "output": 0.792,
+    "source": "https://www.lyber.ai/docs/models/",
+    "params": {
+      "reasoning_effort": "low"
+    }
+  },
+  {
+    "id": "lyber-hy4",
+    "provider": "lyber",
+    "model": "hy4-flash-abliterated",
+    "input": 0.035,
+    "output": 0.1405,
+    "source": "https://www.lyber.ai/docs/models/",
+    "params": {}
+  },
+  {
+    "id": "venice-qwen",
+    "provider": "venice",
+    "model": "qwen-4-35b-a3b",
+    "input": 0.04,
+    "output": 0.3,
+    "source": "https://github.com/veniceai/api-docs/blob/main/models/text.mdx",
+    "params": {
+      "reasoning_effort": "none"
+    }
+  },
+  {
+    "id": "venice-deepseek",
+    "provider": "venice",
+    "model": "deepseek-v4-1-flash-1017-uncensored",
+    "input": 0.33,
+    "output": 1.32,
+    "source": "https://docs.venice.ai/models/deepseek-v4-1-flash-1017-uncensored",
+    "params": {
+      "reasoning_effort": "none"
+    }
+  }
+]
+

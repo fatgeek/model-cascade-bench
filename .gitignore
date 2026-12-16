@@ -1,0 +1,14 @@
+.env
+.env.*
+*.key
+__pycache__/
+results/
+*.sqlite*
+
+# Private operational notes and review material
+/HANDOFF.md
+/claude-review/
+
+# Generated questions include answer keys. Keep only the tracked v0.1 draft.
+/data/**/*.jsonl
+!/data/questions.jsonl
