@@ -40,6 +40,7 @@ def package(output, marked):
         shutil.copyfile(path,dist/path.name)
     shutil.copyfile(root/'release_report.css',dist/'report.css')
     shutil.copyfile(root/'assets/cascade.png',dist/'cascade.png')
+    shutil.copyfile(root/'assets/model-cascade.gif',dist/'model-cascade.gif')
     for name in sorted(allowed):
         if not name.endswith('.md'):
             shutil.copyfile(source/name,dist/name)
@@ -53,6 +54,12 @@ def package(output, marked):
         share = ''
         if page == 'index.html':
             url = 'https://fatgeek.github.io/model-cascade-bench/'
+            diagram = ('<p><img src="model-cascade.gif" alt="Of 800 questions, 626 used Jev’s answer directly. '
+                       'The other 174 went to Claude Haiku because Jev’s confidence was below 0.70."></p>')
+            content, inserted = re.subn(r'(<h2 id="executive-summary">.*?</h2>\s*<p>.*?</p>)',
+                                        lambda m: m[0] + '\n' + diagram, content, count=1, flags=re.S)
+            if not inserted:
+                raise ValueError('Missing executive summary for the routing diagram')
             content = content.replace('</h1>', '</h1><img src="cascade.png" alt="A ribbon of light divides and rejoins across a mountain valley at dusk">', 1)
             summary = ('I replayed 30 two-model routes on 800 four-choice questions. '
                        'Jev and Haiku scored 783/800 at an estimated 41.9% lower cost than GPT-OSS, which scored 780/800.')

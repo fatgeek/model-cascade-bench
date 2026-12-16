@@ -29,6 +29,8 @@ On 128 new questions the two approaches tied. GPT-OSS got cheaper between runs, 
 
 I used 200 questions to choose a rule. GPT-OSS led the individual models under strict JSON scoring. The cheapest pairing that met my accuracy target asked Jev first and called Haiku when Jev’s confidence score fell below 0.70.
 
+![Of 800 questions, 626 used Jev’s answer directly. The other 174 went to Claude Haiku because Jev’s confidence was below 0.70.](assets/model-cascade.gif)
+
 On the 800 questions I set aside for testing, that rule called Haiku 174 times. Haiku fixed 90 mistakes and never turned a right answer into a wrong one. Compared with GPT-OSS, the paired 95% interval for the difference in accuracy ran from −0.875 to +1.50 percentage points.
 
 [![On 800 questions, Jev and Haiku got 783 right for 3.04 cents. GPT-OSS got 780 right for 5.23 cents.](release-rc4/tradeoffs.png)](release-rc4/tradeoffs.png)

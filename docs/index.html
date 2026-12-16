@@ -30,6 +30,7 @@
 <p>I tested 30 pairings of six models by replaying recorded answers to four-choice questions across ten categories. The questions followed repeated templates. I’d still need to test these rules on the decisions an agent makes, such as which tool to call next.</p>
 <h2 id="executive-summary">Executive summary</h2>
 <p>I used 200 questions to choose a rule. <strong>The cheapest one to reach my 97.5% accuracy target asked Jev first and called Claude Haiku when Jev’s confidence fell below 0.70.</strong> I compared it with GPT-OSS 120B, the best individual model on those questions.</p>
+<p><img src="model-cascade.gif" alt="Of 800 questions, 626 used Jev’s answer directly. The other 174 went to Claude Haiku because Jev’s confidence was below 0.70."></p>
 <ul>
 <li><strong>Cost fell by an estimated 41.9%.</strong> The rule sent 174 of the 800 test questions to Haiku. Jev and Haiku cost 3.04 cents for the whole set, compared with 5.23 cents for GPT-OSS alone.</li>
 <li><strong>Accuracy was too close to call.</strong> Jev and Haiku got 783 right and GPT-OSS got 780. On 128 new questions, both got 127 right. Lower GPT-OSS prices narrowed the estimated savings to 23.0%.</li>
